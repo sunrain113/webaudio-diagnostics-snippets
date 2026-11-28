@@ -1,1 +1,129 @@
-# webaudio-diagnostics-snippets
+# Web Audio API Diagnostics Snippets (Vanilla JS)
+
+Production-tested, zero-dependency Web Audio API patterns extracted from building **[SoundTestHQ](https://soundtesthq.com/)** — a free, zero-upload suite of 11 browser-native audio diagnostics.
+
+All snippets run strictly client-side in browser memory with no build step, no frameworks, and no external DSP dependencies.
+
+---
+
+## Live Browser Demos
+
+- **Stereo L/R & Dual-Trace Oscilloscope:** [SoundTestHQ Online Sound Test](https://soundtesthq.com/)
+- **Speaker Polarity & 3-Band Driver Pink Noise:** [Online Speaker Test](https://soundtesthq.com/speaker-test)
+- **Blind L/R Ear Check & Balance Trim:** [Online Headphone Test](https://soundtesthq.com/headphone-test)
+- **Discrete 5.1 / 7.1 Channel Routing & 3D HRTF Preview:** [5.1 & 7.1 Surround Sound Test](https://soundtesthq.com/surround-sound-test)
+- **20 Hz–20 kHz Logarithmic Tone Generator:** [Online Frequency Test](https://soundtesthq.com/frequency-test)
+- **Sample-Accurate A/V Lip-Sync Metronome (`-100 ms` to `+400 ms`):** [Online Audio Delay Test](https://soundtesthq.com/audio-delay-test)
+
+---
+
+## 1. Bypassing iOS Safari's Physical Mute Switch (`navigator.audioSession`)
+
+On iOS Safari, Web Audio defaults to the `ambient` session and plays silently when the hardware Ring/Silent switch is down. Setting `navigator.audioSession.type = 'playback'` before resuming `AudioContext` switches output to the media playback channel:
+
+```js
+function ensureAudioContext(actx) {
+  if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+    try { navigator.audioSession.type = 'playback'; } catch (e) {}
+  }
+  if (actx && actx.state !== 'running' && actx.state !== 'closed') {
+    actx.resume().catch(function () {});
+  }
+}
+```
+
+---
+
+## 2. Discrete 5.1 / 7.1 `ChannelMergerNode` vs. 3D HRTF `PannerNode`
+
+Checks `actx.destination.maxChannelCount` so HDMI/USB multichannel PCM setups route discreetly by SMPTE index (`FL=0, FR=1, C=2, LFE=3, SL/SR=4/5 or 6/7`), while stereo devices automatically switch to 3D HRTF spatial preview:
+
+```js
+function routeSurroundNode(actx, sourceEnv, masterGain, layout, cfg) {
+  var needed = layout === '7.1' ? 8 : 6;
+  var maxCh = actx.destination.maxChannelCount || 2;
+  var discrete = maxCh >= needed;
+
+  actx.destination.channelCount = discrete ? needed : Math.min(2, maxCh);
+  actx.destination.channelCountMode = 'explicit';
+  actx.destination.channelInterpretation = discrete ? 'discrete' : 'speakers';
+
+  if (discrete) {
+    var merger = actx.createChannelMerger(needed);
+    var chIdx = layout === '7.1' ? cfg.ch71 : cfg.ch51;
+    sourceEnv.connect(merger, 0, chIdx);
+    merger.connect(masterGain);
+    return merger;
+  }
+
+  if (!cfg.lfe && actx.createPanner) {
+    var panner = actx.createPanner();
+    panner.panningModel = 'HRTF';
+    var rad = ((layout === '7.1' ? cfg.az71 : cfg.az51) * Math.PI) / 180;
+    panner.positionX.value = Math.sin(rad) * 2;
+    panner.positionY.value = 0;
+    panner.positionZ.value = -Math.cos(rad) * 2;
+    sourceEnv.connect(panner);
+    panner.connect(masterGain);
+    return panner;
+  }
+
+  sourceEnv.connect(masterGain);
+  return null;
+}
+```
+
+---
+
+## 3. Sample-Accurate A/V Lip-Sync Lookahead Scheduler
+
+Deriving both 60fps canvas animation and short oscillator clicks from `actx.currentTime` removes JavaScript `setInterval` jitter (`15–40 ms`) when measuring Bluetooth or HDMI lip-sync lag:
+
+```js
+function scheduleSyncClicks(actx, originAudioTime, nextBeatIdx, periodSec, offsetMs, scheduleClickAt) {
+  var lookahead = actx.currentTime + 0.35;
+  while (true) {
+    var visualHitTime = originAudioTime + (0.5 + nextBeatIdx) * periodSec;
+    var audioTime = visualHitTime - (offsetMs / 1000);
+    if (audioTime > lookahead) break;
+    if (audioTime > actx.currentTime + 0.01) {
+      scheduleClickAt(audioTime);
+    }
+    nextBeatIdx++;
+  }
+  return nextBeatIdx;
+}
+```
+
+---
+
+## 4. Paul Kellet 7-Tap Pink Noise Buffer (Zero Dependencies)
+
+Generates a seamless looping pink noise buffer at native `actx.sampleRate` for woofer (`40–200 Hz`), midrange (`300 Hz–3 kHz`), and tweeter (`4–16 kHz`) `BiquadFilterNode` speaker checks:
+
+```js
+function createPinkNoiseBuffer(actx, seconds) {
+  var len = Math.floor(actx.sampleRate * (seconds || 3));
+  var buffer = actx.createBuffer(1, len, actx.sampleRate);
+  var out = buffer.getChannelData(0);
+  var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  for (var i = 0; i < len; i++) {
+    var w = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + w * 0.0555179;
+    b1 = 0.99332 * b1 + w * 0.0750759;
+    b2 = 0.96900 * b2 + w * 0.1538520;
+    b3 = 0.86650 * b3 + w * 0.3104856;
+    b4 = 0.55000 * b4 + w * 0.5329522;
+    b5 = -0.7616 * b5 - w * 0.0168980;
+    out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
+    b6 = w * 0.115926;
+  }
+  return buffer;
+}
+```
+
+---
+
+## License
+
+MIT — built for the web audio community by [SoundTestHQ](https://soundtesthq.com/).
