@@ -12,8 +12,11 @@ All snippets run strictly client-side in browser memory with no build step, no f
 - **Speaker Polarity & 3-Band Driver Pink Noise:** [Online Speaker Test](https://soundtesthq.com/speaker-test)
 - **Blind L/R Ear Check & Balance Trim:** [Online Headphone Test](https://soundtesthq.com/headphone-test)
 - **Discrete 5.1 / 7.1 Channel Routing & 3D HRTF Preview:** [5.1 & 7.1 Surround Sound Test](https://soundtesthq.com/surround-sound-test)
+- **Sub-Bass Extension & Driver Rattle Check (20–250 Hz):** [Online Bass Test](https://soundtesthq.com/bass-test)
 - **20 Hz–20 kHz Logarithmic Tone Generator:** [Online Frequency Test](https://soundtesthq.com/frequency-test)
 - **Sample-Accurate A/V Lip-Sync Metronome (`-100 ms` to `+400 ms`):** [Online Audio Delay Test](https://soundtesthq.com/audio-delay-test)
+- **Zero-Upload MP3/WAV/FLAC Clipping & FFT Inspector:** [Online Audio Quality Test](https://soundtesthq.com/audio-quality-test)
+- **Two-Stage Bluetooth & Gaming Latency Estimator:** [Online Audio Latency Test](https://soundtesthq.com/audio-latency-test)
 
 ---
 
@@ -119,6 +122,59 @@ function createPinkNoiseBuffer(actx, seconds) {
     b6 = w * 0.115926;
   }
   return buffer;
+}
+```
+
+---
+
+## 5. Zero-Upload Audio File Peak dBFS, Clipping Runs & DC Offset (`decodeAudioData`)
+
+Used in **[Audio Quality Test](https://soundtesthq.com/audio-quality-test)** to inspect local MP3, WAV, FLAC, AAC, M4A, OGG, and WebM files strictly in browser RAM without uploading anything:
+
+```js
+async function inspectAudioFile(file, actx) {
+  const audioBuffer = await actx.decodeAudioData(await file.arrayBuffer());
+  const left = audioBuffer.getChannelData(0);
+  const right = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : left;
+
+  let peak = 0, sumSq = 0, sumDc = 0, run = 0, clipEvents = 0;
+  for (let i = 0; i < audioBuffer.length; i++) {
+    const absMax = Math.max(Math.abs(left[i]), Math.abs(right[i]));
+    if (absMax > peak) peak = absMax;
+    sumSq += (left[i] * left[i] + right[i] * right[i]) * 0.5;
+    sumDc += (left[i] + right[i]) * 0.5;
+    if (absMax >= 0.999) {
+      if (++run === 3) clipEvents++;
+    } else {
+      run = 0;
+    }
+  }
+  const rms = Math.sqrt(sumSq / audioBuffer.length);
+  return {
+    peakDbfs: peak > 0 ? 20 * Math.log10(peak) : -Infinity,
+    rmsDbfs: rms > 0 ? 20 * Math.log10(rms) : -Infinity,
+    dcOffset: sumDc / audioBuffer.length,
+    clipEvents,
+  };
+}
+```
+
+---
+
+## 6. Two-Stage Visual-Baseline Bluetooth Audio Latency Estimator
+
+Used in **[Audio Latency Test](https://soundtesthq.com/audio-latency-test)** (paired with our **[Audio Latency vs. Audio Delay Benchmarks](https://soundtesthq.com/guides/audio-latency-vs-audio-delay-benchmarks)** guide) to estimate wireless headset lag without a physical loopback cable:
+
+```js
+function median(arr) {
+  const s = arr.slice().sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+function estimateBluetoothLatencyMs(visualTrialsMs, audioTrialsMs) {
+  const AUDITORY_ADVANTAGE_MS = 35; // human auditory RT is ~35ms faster than visual RT
+  return Math.max(0, Math.round((median(audioTrialsMs) - median(visualTrialsMs)) + AUDITORY_ADVANTAGE_MS));
 }
 ```
 
