@@ -180,6 +180,34 @@ function estimateBluetoothLatencyMs(visualTrialsMs, audioTrialsMs) {
 
 ---
 
+---
+
+## 7. Click-Free Sub-Bass Gain Ramps & Exponential 20 Hz–20 kHz Sweeps
+
+Used in **[Online Bass Test](https://soundtesthq.com/bass-test)** and **[Online Frequency Test](https://soundtesthq.com/frequency-test)** to eliminate DC-step speaker pops at `20–60 Hz` and keep octave slider travel uniform across `20 Hz–20 kHz`:
+
+```js
+function startClickFreeTone(actx, masterGain, startHz, targetGain, waveform = 'sine') {
+  const now = actx.currentTime;
+  const osc = actx.createOscillator();
+  const env = actx.createGain();
+  osc.type = waveform;
+  osc.frequency.setValueAtTime(startHz, now);
+  env.gain.setValueAtTime(0.0001, now);
+  env.gain.linearRampToValueAtTime(targetGain, now + 0.025);
+  osc.connect(env);
+  env.connect(masterGain);
+  osc.start(now);
+  return { osc, env };
+}
+
+function scheduleOctaveSweep(actx, osc, startHz, endHz, durationSec) {
+  const now = actx.currentTime;
+  osc.frequency.cancelScheduledValues(now);
+  osc.frequency.setValueAtTime(Math.max(1, startHz), now);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(1, endHz), now + durationSec);
+}
+```
 ## License
 
 MIT — built for the web audio community by [SoundTestHQ](https://soundtesthq.com/).
