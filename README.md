@@ -1,6 +1,6 @@
 # Web Audio API Diagnostics Snippets (Vanilla JS)
 
-Production-tested, zero-dependency Web Audio API patterns extracted from building **[SoundTestHQ](https://soundtesthq.com/)** — a free, zero-upload suite of 11 browser-native audio diagnostics.
+Production-tested, zero-dependency Web Audio API patterns extracted from building **[SoundTestHQ](https://soundtesthq.com/)** — a free, zero-upload suite of 12 browser-native audio diagnostics (available in English, Portuguese, Japanese, and German).
 
 All snippets run strictly client-side in browser memory with no build step, no frameworks, and no external DSP dependencies.
 
@@ -17,6 +17,7 @@ All snippets run strictly client-side in browser memory with no build step, no f
 - **Sample-Accurate A/V Lip-Sync Metronome (`-100 ms` to `+400 ms`):** [Online Audio Delay Test](https://soundtesthq.com/audio-delay-test)
 - **Zero-Upload MP3/WAV/FLAC Clipping & FFT Inspector:** [Online Audio Quality Test](https://soundtesthq.com/audio-quality-test)
 - **Two-Stage Bluetooth & Gaming Latency Estimator:** [Online Audio Latency Test](https://soundtesthq.com/audio-latency-test)
+- **165 Hz Speaker Water Eject & 140–400 Hz Dust Sweep:** [Online Speaker Cleaner](https://soundtesthq.com/speaker-cleaner)
 
 ---
 
@@ -180,8 +181,6 @@ function estimateBluetoothLatencyMs(visualTrialsMs, audioTrialsMs) {
 
 ---
 
----
-
 ## 7. Click-Free Sub-Bass Gain Ramps & Exponential 20 Hz–20 kHz Sweeps
 
 Used in **[Online Bass Test](https://soundtesthq.com/bass-test)** and **[Online Frequency Test](https://soundtesthq.com/frequency-test)** to eliminate DC-step speaker pops at `20–60 Hz` and keep octave slider travel uniform across `20 Hz–20 kHz`:
@@ -208,6 +207,70 @@ function scheduleOctaveSweep(actx, osc, startHz, endHz, durationSec) {
   osc.frequency.exponentialRampToValueAtTime(Math.max(1, endHz), now + durationSec);
 }
 ```
+
+---
+
+## 8. Lookahead-Scheduled 165 Hz Speaker Water-Eject Pulse & Click-Free Teardown
+
+Used in **[Online Speaker Cleaner](https://soundtesthq.com/speaker-cleaner)** (paired with our **[Online Speaker Test](https://soundtesthq.com/speaker-test)** for post-eject stereo verification) to pulse `165 Hz` water-eject bursts on a `250 ms` Web Audio lookahead clock, sweep `140–400 Hz` exponentially for dust loosening, override iOS Safari's hardware mute switch (`navigator.audioSession.type = 'playback'`), and tear down nodes without pops using `cancelAndHoldAtTime`:
+
+```js
+function ensurePlaybackSession(actx) {
+  if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+    try { navigator.audioSession.type = 'playback'; } catch (e) {}
+  }
+  if (actx && actx.state !== 'running' && actx.state !== 'closed') {
+    actx.resume().catch(function () {});
+  }
+}
+
+function schedulePulse(gainParam, t) {
+  gainParam.setValueAtTime(0.001, t);
+  gainParam.linearRampToValueAtTime(0.86, t + 0.025);
+  gainParam.setValueAtTime(0.86, t + 0.43);
+  gainParam.linearRampToValueAtTime(0.001, t + 0.465);
+}
+
+function scheduleEjectLookahead(actx, mixGain, state) {
+  const horizon = actx.currentTime + 0.25;
+  if (state.nextStepTime < actx.currentTime) state.nextStepTime = actx.currentTime + 0.01;
+  while (state.nextStepTime <= horizon) {
+    schedulePulse(mixGain.gain, state.nextStepTime);
+    state.nextStepTime += 0.6;
+  }
+}
+
+function scheduleDustSweep(oscFreqParam, t, sweepDir) {
+  const fStart = sweepDir > 0 ? 140 : 400;
+  const fEnd = sweepDir > 0 ? 400 : 140;
+  oscFreqParam.setValueAtTime(fStart, t);
+  oscFreqParam.exponentialRampToValueAtTime(fEnd, t + 2.0);
+}
+
+function teardownGraph(actx, graph) {
+  if (!graph) return;
+  const now = actx ? actx.currentTime : 0;
+  for (const gainNode of graph.gains) {
+    const param = gainNode.gain;
+    if (actx) {
+      if (typeof param.cancelAndHoldAtTime === 'function') {
+        try { param.cancelAndHoldAtTime(now); } catch (e) {}
+      } else {
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(param.value, now);
+      }
+      param.setTargetAtTime(0, now, 0.015);
+    }
+  }
+  setTimeout(function () {
+    for (const node of graph.nodes) {
+      try { if (node.stop) node.stop(); } catch (e) {}
+      try { if (node.disconnect) node.disconnect(); } catch (e) {}
+    }
+  }, 70);
+}
+```
+
 ## License
 
 MIT — built for the web audio community by [SoundTestHQ](https://soundtesthq.com/).
