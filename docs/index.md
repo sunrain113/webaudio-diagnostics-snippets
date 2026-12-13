@@ -1,6 +1,6 @@
 ---
-title: Web Audio API Diagnostics Snippets (Vanilla JS)
-description: Production-tested zero-dependency Web Audio API patterns and Node unit test suite.
+title: Web Audio API Diagnostics & Tone Generator Reference (Vanilla JS)
+description: Zero-dependency client-side Web Audio API patterns, 440 Hz pitch mapping, pink noise, PCM clipping dBFS analysis, and Node unit test suite.
 ---
 
 # Web Audio API Diagnostics Snippets (Vanilla JS)
@@ -9,10 +9,16 @@ Production-tested, zero-dependency Web Audio API patterns extracted from buildin
 
 All snippets run strictly client-side in browser memory with no build step, no frameworks, and no external DSP dependencies.
 
+- **GitHub Pages Documentation:** **[Live Reference](https://sunrain113.github.io/webaudio-diagnostics-snippets/)**
+- **Run Unit Tests (Node 18+):** `npm test` (`8/8` zero-dependency assertions in `test.mjs`)
+
 ---
 
 ## Live Browser Demos
 
+- **440 Hz Reference Pitch & Multi-Waveform Synth:** [Online Tone Generator](https://soundtesthq.com/tone-generator)
+- **Isolated Left / Right Stereo Wiring Check:** [Left & Right Stereo Audio Test](https://soundtesthq.com/left-right-audio-test)
+- **Multilingual Web Audio Hubs:** [Deutsch](https://soundtesthq.com/de) · [日本語](https://soundtesthq.com/ja) · [Português](https://soundtesthq.com/pt)
 - **Stereo L/R & Dual-Trace Oscilloscope:** [SoundTestHQ Online Sound Test](https://soundtesthq.com/)
 - **Speaker Polarity & 3-Band Driver Pink Noise:** [Online Speaker Test](https://soundtesthq.com/speaker-test)
 - **Blind L/R Ear Check & Balance Trim:** [Online Headphone Test](https://soundtesthq.com/headphone-test)
