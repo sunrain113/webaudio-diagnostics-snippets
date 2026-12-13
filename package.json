@@ -1,0 +1,27 @@
+{
+  "name": "webaudio-diagnostics-snippets",
+  "version": "1.3.0",
+  "description": "Zero-dependency Vanilla JS Web Audio API diagnostics: logarithmic 20Hz-20kHz tone & pitch mapping, stereo L/R panner routing, Paul Kellet pink noise, PCM clipping/dBFS analysis, and Bluetooth latency estimation.",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sunrain113/webaudio-diagnostics-snippets.git"
+  },
+  "homepage": "https://soundtesthq.com/",
+  "keywords": [
+    "web-audio-api",
+    "webaudio",
+    "tone-generator",
+    "audio-diagnostics",
+    "pink-noise",
+    "dbfs",
+    "vanilla-js",
+    "zero-dependency"
+  ],
+  "author": "SoundTestHQ",
+  "license": "MIT"
+}

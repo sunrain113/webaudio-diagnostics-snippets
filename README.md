@@ -1,6 +1,6 @@
 # Web Audio API Diagnostics Snippets (Vanilla JS)
 
-Production-tested, zero-dependency Web Audio API patterns extracted from building **[SoundTestHQ](https://soundtesthq.com/)** — a free, zero-upload suite of 12 browser-native audio diagnostics (available in English, Portuguese, Japanese, and German).
+Production-tested, zero-dependency Web Audio API patterns extracted from building **[SoundTestHQ](https://soundtesthq.com/)** — a free, zero-upload suite of 13 browser-native audio diagnostics (available in English, Portuguese, Japanese, and German).
 
 All snippets run strictly client-side in browser memory with no build step, no frameworks, and no external DSP dependencies.
 
