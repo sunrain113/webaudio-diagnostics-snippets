@@ -5,6 +5,7 @@ Production-tested, zero-dependency Web Audio API patterns extracted from buildin
 All snippets run strictly client-side in browser memory with no build step, no frameworks, and no external DSP dependencies.
 
 - **GitHub Pages Documentation:** **[Live Reference](https://sunrain113.github.io/webaudio-diagnostics-snippets/)**
+- **Interactive Micro-Demos & Write-Ups:** **[CodePen](https://codepen.io/Jack-Song/pen/xbdevaa)** · **[JSFiddle](https://jsfiddle.net/5mzxc13k/)** · **[GitHub Gist](https://gist.github.com/sunrain113/89e3c4e4435834a5c7a580cd943381d7)** · **[DEV.to](https://dev.to/jack_song_638b02c614b3d97/building-a-click-free-20-hz-20-khz-web-audio-tone-generator-12-tet-pitch-readout-and-isolated-lr-4jd5)** · **[Hashnode](https://minigamedaily.hashnode.dev/click-free-20hz-20khz-web-audio-tone-generator-lr-stereo-vanilla-js)**
 - **Run Unit Tests (Node 18+):** `npm test` (`8/8` zero-dependency assertions in `test.mjs`)
 
 ---
