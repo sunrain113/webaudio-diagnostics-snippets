@@ -1,5 +1,14 @@
+/* @ts-self-types="./index.d.ts" */
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
+/**
+ * Map a normalized slider position (0..1) logarithmically to frequency in Hz.
+ *
+ * @param {number} position - Normalized slider position between 0 and 1.
+ * @param {number} [minHz=20] - Lower frequency bound in Hz.
+ * @param {number} [maxHz=20000] - Upper frequency bound in Hz.
+ * @returns {number} Mapped frequency in Hz.
+ */
 export function sliderToHz(position, minHz = 20, maxHz = 20000) {
   const clamped = Math.max(0, Math.min(1, Number(position) || 0));
   const lo = Math.max(1, minHz);
@@ -7,6 +16,14 @@ export function sliderToHz(position, minHz = 20, maxHz = 20000) {
   return lo * Math.pow(hi / lo, clamped);
 }
 
+/**
+ * Map a frequency in Hz inversely back to a normalized logarithmic slider position (0..1).
+ *
+ * @param {number} hz - Frequency in Hz.
+ * @param {number} [minHz=20] - Lower frequency bound in Hz.
+ * @param {number} [maxHz=20000] - Upper frequency bound in Hz.
+ * @returns {number} Normalized slider position between 0 and 1.
+ */
 export function hzToSlider(hz, minHz = 20, maxHz = 20000) {
   const lo = Math.max(1, minHz);
   const hi = Math.max(lo + 1, maxHz);
@@ -14,6 +31,13 @@ export function hzToSlider(hz, minHz = 20, maxHz = 20000) {
   return Math.log(clampedHz / lo) / Math.log(hi / lo);
 }
 
+/**
+ * Convert a frequency in Hz into nearest 12-TET note name, MIDI note number, and cents offset.
+ *
+ * @param {number} hz - Input frequency in Hz.
+ * @param {number} [a4Hz=440] - Reference concert pitch for A4 in Hz.
+ * @returns {{note: string, midi: number, cents: number, referenceHz: number}}
+ */
 export function hzToNoteInfo(hz, a4Hz = 440) {
   const f = Math.max(1, Number(hz) || a4Hz);
   const exactMidi = 69 + 12 * Math.log2(f / a4Hz);
@@ -25,6 +49,14 @@ export function hzToNoteInfo(hz, a4Hz = 440) {
   return { note, midi, cents, referenceHz: a4Hz };
 }
 
+/**
+ * Fill an output audio buffer in-place with Paul Kellet -3 dB/octave pink noise.
+ *
+ * @template {ArrayLike<number>} T
+ * @param {T} out - Preallocated sample buffer (e.g. Float32Array).
+ * @param {() => number} [randomFn=Math.random] - Uniform [0, 1) PRNG function.
+ * @returns {T} The filled buffer.
+ */
 export function fillPinkNoiseChannel(out, randomFn = Math.random) {
   let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
   for (let i = 0; i < out.length; i++) {
@@ -41,6 +73,14 @@ export function fillPinkNoiseChannel(out, randomFn = Math.random) {
   return out;
 }
 
+/**
+ * Analyze stereo PCM buffers for peak dBFS, RMS dBFS, crest factor, DC offset, and 3+ sample clip runs.
+ *
+ * @param {ArrayLike<number>} left - Left channel PCM samples.
+ * @param {ArrayLike<number>} [right=left] - Right channel PCM samples.
+ * @param {number} [clipThreshold=0.999] - Sample amplitude threshold considered clipped.
+ * @returns {{samples: number, peakDbfs: number, rmsDbfs: number, crestFactorDb: number, dcOffset: number, clipEvents: number}}
+ */
 export function analyzePcmSamples(left, right = left, clipThreshold = 0.999) {
   const len = Math.min(left.length, right.length);
   if (len === 0) {
@@ -67,6 +107,12 @@ export function analyzePcmSamples(left, right = left, clipThreshold = 0.999) {
   return { samples: len, peakDbfs, rmsDbfs, crestFactorDb, dcOffset: sumDc / len, clipEvents };
 }
 
+/**
+ * Compute the statistical median of numeric values without mutating the input array.
+ *
+ * @param {number[]} values - Array of numeric measurements.
+ * @returns {number} Median value, or 0 for empty input.
+ */
 export function median(values) {
   if (!Array.isArray(values) || values.length === 0) return 0;
   const sorted = values.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
@@ -75,11 +121,28 @@ export function median(values) {
   return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
+/**
+ * Estimate wireless/Bluetooth audio latency (ms) from visual vs. audio tap reaction trials.
+ *
+ * @param {number[]} visualTrialsMs - Visual flash reaction times in milliseconds.
+ * @param {number[]} audioTrialsMs - Audio cue reaction times in milliseconds.
+ * @param {number} [auditoryAdvantageMs=35] - Baseline human auditory-over-visual reaction advantage in ms.
+ * @returns {number} Non-negative rounded latency estimate in milliseconds.
+ */
 export function estimateBluetoothLatencyMs(visualTrialsMs, audioTrialsMs, auditoryAdvantageMs = 35) {
   const delta = median(audioTrialsMs) - median(visualTrialsMs) + auditoryAdvantageMs;
   return Math.max(0, Math.round(delta));
 }
 
+/**
+ * Compute synchronized visual hit and Web Audio schedule timestamps for A/V lip-sync testing.
+ *
+ * @param {number} originAudioTime - AudioContext clock origin in seconds.
+ * @param {number} beatIndex - Zero-based beat index.
+ * @param {number} [periodSec=1.0] - Beat interval in seconds.
+ * @param {number} [offsetMs=0] - User-calibrated offset in milliseconds.
+ * @returns {{visualHitTime: number, audioTime: number}}
+ */
 export function computeSyncAudioTime(originAudioTime, beatIndex, periodSec = 1.0, offsetMs = 0) {
   const visualHitTime = originAudioTime + (0.5 + beatIndex) * periodSec;
   const audioTime = visualHitTime - offsetMs / 1000;
