@@ -1,5 +1,7 @@
 # Web Audio API Diagnostics Snippets (Vanilla JS)
 
+> **[馃摌 Read the Docs](https://webaudio-diagnostics-snippets.readthedocs.io/en/latest/)** 路 **[馃彌锔?Zenodo DOI `10.5281/zenodo.25320155`](https://zenodo.org/records/25320155)** 路 **[馃摝 JSR Package](https://jsr.io/@sunrain113/webaudio-diagnostics-snippets)** 路 **[馃 Hugging Face Space](https://huggingface.co/spaces/jacksong113/webaudio-room-mode-diagnostics)** 路 **[馃帥锔?Neocities Acoustic Sheet](https://jacksong113.neocities.org/)** 路 **[馃寪 GitHub Pages](https://sunrain113.github.io/webaudio-diagnostics-snippets/)** <!-- TIER2_TOP_BAR -->
+
 Production-tested, zero-dependency Web Audio API patterns extracted from building **[SoundTestHQ](https://soundtesthq.com/)** — a free, zero-upload suite of 13 browser-native audio diagnostics (available in English, Portuguese, Japanese, and German).
 
 All snippets run strictly client-side in browser memory with no build step, no frameworks, and no external DSP dependencies.
@@ -277,6 +279,33 @@ function teardownGraph(actx, graph) {
   }, 70);
 }
 ```
+
+<!-- TIER2_MIRRORS_START -->
+## Documentation, Permanent DOI & Interactive Mirrors
+
+- **Technical Documentation (Read the Docs):** [webaudio-diagnostics-snippets.readthedocs.io/en/latest/](https://webaudio-diagnostics-snippets.readthedocs.io/en/latest/)
+- **Citable Software Archive (CERN Zenodo):** [Record `25320155` 鈥?DOI `10.5281/zenodo.25320155`](https://zenodo.org/records/25320155)
+- **JSR Registry (`@sunrain113/webaudio-diagnostics-snippets`):** [jsr.io/@sunrain113/webaudio-diagnostics-snippets](https://jsr.io/@sunrain113/webaudio-diagnostics-snippets)
+- **Hugging Face Static Space (Room-Mode & 12-TET Sandbox):** [huggingface.co/spaces/jacksong113/webaudio-room-mode-diagnostics](https://huggingface.co/spaces/jacksong113/webaudio-room-mode-diagnostics) ([Direct Static App](https://jacksong113-webaudio-room-mode-diagnostics.static.hf.space/index.html))
+- **Acoustic Wavelength & Room-Mode Cheat Sheet (Neocities):** [jacksong113.neocities.org](https://jacksong113.neocities.org/)
+- **GitHub Pages Interactive Reference:** [sunrain113.github.io/webaudio-diagnostics-snippets/](https://sunrain113.github.io/webaudio-diagnostics-snippets/)
+- **Open-Source Index & Hardware Build Log:** [Black Duck Open Hub](https://openhub.net/p/webaudio-diagnostics-snippets) 路 [Hackaday.io Room-Mode Calibration Project](https://hackaday.io/project/207806-web-audio-acoustic-room-mode-calibration-suite)
+- **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/89e3c4e4435834a5c7a580cd943381d7) 路 [CodePen](https://codepen.io/Jack-Song/pen/xbdevaa) 路 [JSFiddle](https://jsfiddle.net/5mzxc13k/)
+
+### Citation (BibTeX)
+
+``bibtex
+@software{song_2026_webaudio_diagnostics,
+  author       = {Song, Jack},
+  title        = {Web Audio API Diagnostics Snippets (Vanilla JS)},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.3.1},
+  doi          = {10.5281/zenodo.25320155},
+  url          = {https://zenodo.org/records/25320155}
+}
+``
+<!-- TIER2_MIRRORS_END -->
 
 ## License
 
