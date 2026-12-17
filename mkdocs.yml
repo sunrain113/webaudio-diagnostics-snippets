@@ -1,14 +1,14 @@
-site_name: Web Audio Diagnostics Snippets (SoundTestHQ)
+﻿site_name: Web Audio Diagnostics Snippets (SoundTestHQ)
 site_description: Zero-dependency browser Web Audio API diagnostic helpers for 12-TET tone generation, 20-250 Hz subwoofer sweeps, L/R channel routing, 165 Hz water-eject pulses, and A/V lip-sync timing.
 repo_url: https://github.com/sunrain113/webaudio-diagnostics-snippets
 repo_name: sunrain113/webaudio-diagnostics-snippets
-docs_dir: .
+docs_dir: rtd-docs
 
 theme:
   name: readthedocs
 
 nav:
-  - Overview & API Reference: README.md
+  - Overview & API Reference: index.md
   - Live Browser Audio Suite: https://soundtesthq.com/
   - Online Tone Generator (12-TET): https://soundtesthq.com/tone-generator
   - Bass & Room-Mode Sweep (20-250 Hz): https://soundtesthq.com/bass-test
