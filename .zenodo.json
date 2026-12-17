@@ -1,0 +1,31 @@
+{
+  "title": "webaudio-diagnostics-snippets: Zero-Dependency Web Audio API Diagnostic Helpers for Browser Acoustic & Hardware Testing",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Song, Jack"
+    }
+  ],
+  "description": "<p>Zero-dependency vanilla JavaScript modules for browser-based acoustic diagnostics using the W3C Web Audio API, including click-free exponential frequency sweeps (20 Hz to 20 kHz), 12-TET pitch readout, isolated L/R stereo channel routing via ChannelMergerNode, sample-accurate A/V lip-sync timing via AudioContext.getOutputTimestamp(), local RAM PCM clipping/FFT cutoff inspection, and 165 Hz speaker water-eject pulse synthesis.</p><p>Interactive browser implementation: <a href=\"https://soundtesthq.com/\">SoundTestHQ</a> (<a href=\"https://soundtesthq.com/tone-generator\">Online Tone Generator</a>, <a href=\"https://soundtesthq.com/bass-test\">Subwoofer Bass Sweep</a>, <a href=\"https://soundtesthq.com/headphone-test\">Headphone Diagnostics</a>, <a href=\"https://soundtesthq.com/audio-delay-test\">A/V Lip-Sync Test</a>).</p>",
+  "keywords": [
+    "web-audio-api",
+    "javascript",
+    "acoustics",
+    "audio-diagnostics",
+    "tone-generator",
+    "latency-measurement"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://soundtesthq.com/",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/sunrain113/webaudio-diagnostics-snippets",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}
