@@ -294,7 +294,7 @@ function teardownGraph(actx, graph) {
 - **Codeberg Mirror & Codeberg Pages:** [Codeberg Repository](https://codeberg.org/jacksong/webaudio-diagnostics-snippets) · [Codeberg Pages Static Sandbox](https://jacksong.codeberg.page/webaudio-diagnostics-snippets/)
 - **Open-Source Index & Hardware Build Log:** [SourceForge](https://sourceforge.net/projects/webaudio-diagnostics-snippets/) · [Black Duck Open Hub](https://openhub.net/p/webaudio-diagnostics-snippets) · [Hackaday.io Room-Mode Calibration Project](https://hackaday.io/project/207806-web-audio-acoustic-room-mode-calibration-suite)
 - **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/89e3c4e4435834a5c7a580cd943381d7) · [CodePen](https://codepen.io/Jack-Song/pen/xbdevaa) · [JSFiddle](https://jsfiddle.net/5mzxc13k/)
-- **Technical Write-Up & Project Hubs:** [TabNews (pt-BR)](https://www.tabnews.com.br/jacksong/web-audio-api-na-pratica-gerador-de-pulso-de-165-hz-para-tirar-agua-do-alto-falante-e-ssr-multilingue-sem-duplicar-js) · [Carrd Portfolio](https://jacksong113.carrd.co/) · [Beacons Hub](https://beacons.ai/jacksong113)
+- **Technical Write-Up & Project Hubs:** [TabNews (pt-BR)](https://www.tabnews.com.br/jacksong/web-audio-api-na-pratica-gerador-de-pulso-de-165-hz-para-tirar-agua-do-alto-falante-e-ssr-multilingue-sem-duplicar-js) · [Ginger Audio 5-Minute Monitor & Subwoofer Pre-Mix Check Guide](https://www.gingeraudio.com/blog/monitor-subwoofer-pre-mix-check) · [Carrd Portfolio](https://jacksong113.carrd.co/) · [Beacons Hub](https://beacons.ai/jacksong113)
 
 ### Citation (BibTeX)
 
