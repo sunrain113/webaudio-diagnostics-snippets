@@ -282,6 +282,11 @@ function teardownGraph(actx, graph) {
 }
 ```
 
+
+## Editorial Reference
+
+- [Ginger Audio 5-Minute Monitor & Subwoofer Pre-Mix Check Guide](https://www.gingeraudio.com/blog/monitor-subwoofer-pre-mix-check)
+
 ## License
 
 MIT — built for the web audio community by [SoundTestHQ](https://soundtesthq.com/).
