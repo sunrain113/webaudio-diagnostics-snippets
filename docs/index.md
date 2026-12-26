@@ -5,6 +5,8 @@ description: Zero-dependency client-side Web Audio API patterns, 440 Hz pitch ma
 
 # Web Audio API Diagnostics Snippets (Vanilla JS)
 
+> **[📘 Read the Docs](https://webaudio-diagnostics-snippets.readthedocs.io/en/latest/)** · **[🏛️ Zenodo DOI `10.5281/zenodo.25320155`](https://zenodo.org/records/25320155)** · **[🗄️ Internet Archive](https://archive.org/details/webaudio-diagnostics-snippets-v1.3.1)** · **[📑 Figshare DOI `10.6084/m9.figshare.35358652`](https://figshare.com/articles/code/webaudio-diagnostics-snippets_v1_3_1_Zero-Dependency_Web_Audio_API_Diagnostic_Helpers_for_Browser_Acoustic_Hardware_Testing/35358652)** · **[📦 JSR Package](https://jsr.io/@sunrain113/webaudio-diagnostics-snippets)** · **[🎛️ 4.8 KB Offline Bench (itch.io)](https://sunrain113.itch.io/soundtesthq-webaudio-bench)** · **[🤗 Hugging Face Space](https://huggingface.co/spaces/jacksong113/webaudio-room-mode-diagnostics)** · **[🌐 GitHub Pages](https://sunrain113.github.io/webaudio-diagnostics-snippets/)** · **[🏔️ Codeberg Pages](https://jacksong.codeberg.page/webaudio-diagnostics-snippets/)** · **[🦊 GitLab Mirror](https://gitlab.com/szengning/webaudio-diagnostics-snippets)** · **[🧰 SourceForge](https://sourceforge.net/projects/webaudio-diagnostics-snippets/)** · **[🗂️ Carrd](https://jacksong113.carrd.co/)** · **[🔗 Beacons](https://beacons.ai/jacksong113)** <!-- TIER2_TOP_BAR -->
+
 Production-tested, zero-dependency Web Audio API patterns extracted from building **[SoundTestHQ](https://soundtesthq.com/)** — a free, zero-upload suite of 13 browser-native audio diagnostics (available in English, Portuguese, Japanese, and German).
 
 All snippets run strictly client-side in browser memory with no build step, no frameworks, and no external DSP dependencies.
@@ -286,6 +288,38 @@ function teardownGraph(actx, graph) {
 ## Editorial Reference
 
 - [Ginger Audio 5-Minute Monitor & Subwoofer Pre-Mix Check Guide](https://www.gingeraudio.com/blog/monitor-subwoofer-pre-mix-check)
+
+<!-- TIER2_MIRRORS_START -->
+## Documentation, Permanent DOI & Interactive Mirrors
+
+- **Technical Documentation (Read the Docs):** [webaudio-diagnostics-snippets.readthedocs.io/en/latest/](https://webaudio-diagnostics-snippets.readthedocs.io/en/latest/)
+- **Citable Software Archive (CERN Zenodo):** [Record `25320155` — DOI `10.5281/zenodo.25320155`](https://zenodo.org/records/25320155)
+- **Internet Archive Release Snapshot (1.3.1):** [archive.org/details/webaudio-diagnostics-snippets-v1.3.1](https://archive.org/details/webaudio-diagnostics-snippets-v1.3.1)
+- **Citable Code Archive (Figshare):** [Record `35358652` — DOI `10.6084/m9.figshare.35358652`](https://figshare.com/articles/code/webaudio-diagnostics-snippets_v1_3_1_Zero-Dependency_Web_Audio_API_Diagnostic_Helpers_for_Browser_Acoustic_Hardware_Testing/35358652)
+- **JSR Registry (`@sunrain113/webaudio-diagnostics-snippets`):** [jsr.io/@sunrain113/webaudio-diagnostics-snippets](https://jsr.io/@sunrain113/webaudio-diagnostics-snippets)
+- **4.8 KB Standalone Offline HTML5 Bench (itch.io):** [sunrain113.itch.io/soundtesthq-webaudio-bench](https://sunrain113.itch.io/soundtesthq-webaudio-bench)
+- **Hugging Face Static Space (Room-Mode & 12-TET Sandbox):** [huggingface.co/spaces/jacksong113/webaudio-room-mode-diagnostics](https://huggingface.co/spaces/jacksong113/webaudio-room-mode-diagnostics) ([Direct Static App](https://jacksong113-webaudio-room-mode-diagnostics.static.hf.space/index.html))
+- **GitHub Pages Interactive Reference:** [sunrain113.github.io/webaudio-diagnostics-snippets/](https://sunrain113.github.io/webaudio-diagnostics-snippets/)
+- **Git Mirrors & Codeberg Pages:** [Codeberg Repository](https://codeberg.org/jacksong/webaudio-diagnostics-snippets) · [Codeberg Pages Static Sandbox](https://jacksong.codeberg.page/webaudio-diagnostics-snippets/) · [GitLab Public Mirror](https://gitlab.com/szengning/webaudio-diagnostics-snippets)
+- **Open-Source Index & Hardware Build Logs:** [SourceForge](https://sourceforge.net/projects/webaudio-diagnostics-snippets/) · [Black Duck Open Hub](https://openhub.net/p/webaudio-diagnostics-snippets) · [Hackaday.io Project](https://hackaday.io/project/207806-web-audio-acoustic-room-mode-calibration-suite) · [Hackaday.io Build Log #2 (scheduler.yield() FFT & 5 KB Bench)](https://hackaday.io/project/207806-web-audio-acoustic-room-mode-calibration-suite/log/254670-eliminating-1208-ms-browser-fft-inp-spikes-with-scheduleryield-5-kb-offline-web-audio-bench)
+- **Runnable Single-File Micro-Demos:** [GitHub Gist](https://gist.github.com/sunrain113/89e3c4e4435834a5c7a580cd943381d7) · [CodePen](https://codepen.io/Jack-Song/pen/xbdevaa) · [JSFiddle](https://jsfiddle.net/5mzxc13k/)
+- **Multilingual Engineering Write-Ups:** [DEV.to (scheduler.yield() WAV/FLAC FFT)](https://dev.to/jack_song_638b02c614b3d97/using-scheduleryield-to-fix-inp-spikes-in-browser-wavflac-fft-analysis-plus-inlining-99-kb-css-3m0p) · [Hashnode](https://minigamedaily.hashnode.dev/scheduler-yield-browser-wav-flac-fft-inp-css-inline) · [Qiita (JA)](https://qiita.com/jscksong/items/a9ed997963061cbce6d0) · [Zenn (JA, 4.8 KB Bench & Blind A/B Quiz)](https://zenn.dev/jacksong/articles/2738f5cdda140f) · [TabNews (pt-BR)](https://www.tabnews.com.br/jacksong/como-eliminamos-picos-de-1-208-ms-de-inp-na-analise-fft-de-wav-flac-no-navegador-usando-scheduler-yield-e-css-100-por-cento-inline) · [Ginger Audio 5-Minute Monitor & Subwoofer Pre-Mix Check Guide](https://www.gingeraudio.com/blog/monitor-subwoofer-pre-mix-check)
+- **Project Hubs:** [StackShare](https://stackshare.io/szengning/gefeisites-zero-dependency-web-audio-and-vanilla-js-stack) · [about.me](https://about.me/jacksong113) · [Carrd Portfolio](https://jacksong113.carrd.co/) · [Beacons Hub](https://beacons.ai/jacksong113)
+
+### Citation (BibTeX)
+
+``bibtex
+@software{song_2026_webaudio_diagnostics,
+  author       = {Song, Jack},
+  title        = {Web Audio API Diagnostics Snippets (Vanilla JS)},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.3.1},
+  doi          = {10.5281/zenodo.25320155},
+  url          = {https://zenodo.org/records/25320155}
+}
+``
+<!-- TIER2_MIRRORS_END -->
 
 ## License
 
